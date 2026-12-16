@@ -10,10 +10,10 @@ interface PlaygroundSectionProps {
 }
 
 const GLITCH_SPECIMENS = [
-  'OUT OF FRAME.',
-  'INTO PLAY.',
-  'NOT ANOTHER FRAMEWORK.',
-  'PIXELS WITH A PURPOSE.',
+  'BREAK THE GRID.',
+  'BEND REALITY.',
+  'SKIP ORDINARY.',
+  'ENTER PLAY.',
 ];
 
 const SCRAMBLE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&01';
@@ -128,12 +128,10 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/15">
           <div>
             <span className="font-mono-tech text-xs tracking-[0.22em] text-[#D5FF3F]">
-              04 · EXPERIMENTAL PLAYGROUND
+              04 · PLAYGROUND
             </span>
             <h2 className="mt-3 font-display font-var-condensed text-4xl sm:text-6xl lg:text-7xl uppercase leading-[0.9] text-[#F1F0E9]">
-              A LITTLE ROOM
-              <br />
-              FOR <span className="text-[#D5FF3F]">EXPERIMENTS.</span>
+              ROOM FOR <span className="text-[#D5FF3F]">EXPERIMENTS.</span>
             </h2>
           </div>
 
@@ -159,31 +157,27 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
           </div>
         </div>
 
-        {/* Experiment 1 & 2: 3D Frame Portal + Glitch Typography Wall (Split Canvas, No Cards) */}
+        {/* Experiment 1 & 2: 3D Frame Portal + Glitch Typography Wall */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* 3D WebGL Frame Portal */}
           <div className="lg:col-span-6 relative bg-[#101012] overflow-hidden">
             <FramePortalCanvas />
             <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono-tech text-[11px] tracking-[0.16em] text-[#F1F0E9]/85">
-              <span>FRAME PORTAL · WEBGL DEPTH</span>
-              <span className="text-[#D5FF3F]">MOVE POINTER INSIDE</span>
+              <span>FRAME PORTAL</span>
+              <span className="text-[#D5FF3F]">CURSOR DEPTH</span>
             </div>
           </div>
 
           {/* Glitch Typography Interactive Specimen */}
           <div className="lg:col-span-6 lg:pl-6">
             <p className="font-mono-tech text-xs tracking-[0.18em] text-[#444BFF] mb-4">
-              CHROMATIC DISTORTION · HOVER OR TAP WORDS
+              CHROMATIC DISTORTION · HOVER OR TAP
             </p>
             <div className="divide-y divide-white/10 border-y border-white/10">
               {GLITCH_SPECIMENS.map((phrase) => (
                 <GlitchHeadline key={phrase} text={phrase} />
               ))}
             </div>
-            <p className="mt-5 text-sm text-[#888888]">
-              We think outside the box. Then build the box. Move across the
-              portal or trigger chromatic splits above.
-            </p>
           </div>
         </div>
 
@@ -192,12 +186,8 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <span className="font-mono-tech text-xs tracking-[0.18em] text-[#D5FF3F]">
-                SCROLL-REACTIVE GEOMETRY × FRAME HUNTER
+                WARP GRID × CATCH ALL 7
               </span>
-              <p className="mt-1 text-sm text-[#888888]">
-                The grid warps with your scroll velocity. Capture all 7 live
-                frame nodes inside it.
-              </p>
             </div>
 
             <div className="flex items-center gap-4">

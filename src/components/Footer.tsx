@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, MotionValue } from 'framer-motion';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { STUDIO_COPY } from '../data/studioData';
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
@@ -25,17 +25,18 @@ const FooterFrameUnit: React.FC<{
   progress: MotionValue<number>;
   prefersReduced: boolean;
 }> = ({ shard, index, progress, prefersReduced }) => {
+  // Converge from 3D scattered orientation into a razor-sharp aligned 7-frame aperture
+  const offsetFromCenter = index - 3;
+  const spreadX = useTransform(progress, [0.05, 0.72], [offsetFromCenter * 28, 0]);
   const spreadY = useTransform(
     progress,
-    [0.1, 0.75],
-    [index % 2 === 0 ? -24 : 24, 0]
+    [0.05, 0.72],
+    [index % 2 === 0 ? -56 : 56, 0]
   );
-  const spreadRotate = useTransform(
-    progress,
-    [0.1, 0.75],
-    [(index - 3) * 7, 0]
-  );
-  const opacity = useTransform(progress, [0.05, 0.55], [0.25, 1]);
+  const rotateZ = useTransform(progress, [0.05, 0.72], [offsetFromCenter * 11, 0]);
+  const rotateY = useTransform(progress, [0.05, 0.72], [offsetFromCenter * -18, 0]);
+  const scale = useTransform(progress, [0.05, 0.72], [0.76, 1]);
+  const opacity = useTransform(progress, [0.02, 0.52], [0.18, 1]);
 
   return (
     <motion.div
@@ -43,9 +44,13 @@ const FooterFrameUnit: React.FC<{
         prefersReduced
           ? undefined
           : {
+              x: spreadX,
               y: spreadY,
-              rotate: spreadRotate,
+              rotateZ,
+              rotateY,
+              scale,
               opacity,
+              transformPerspective: 1100,
             }
       }
       className="relative aspect-[3/4] border border-white/20 bg-[#101012] p-3 sm:p-4 flex flex-col justify-between overflow-hidden group hover:border-[#D5FF3F] transition-colors"
@@ -78,8 +83,20 @@ export const Footer: React.FC<FooterProps> = ({
 
   const { scrollYProgress } = useScroll({
     target: footerRef,
-    offset: ['start 90%', 'end end'],
+    offset: ['start 95%', 'end end'],
   });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 22,
+    mass: 0.35,
+  });
+
+  const headlineY = useTransform(smoothProgress, [0, 0.55], [48, 0]);
+  const headlineScale = useTransform(smoothProgress, [0, 0.55], [0.94, 1]);
+  const curtainLineScale = useTransform(smoothProgress, [0.48, 0.88], [0, 1]);
+  const creditY = useTransform(smoothProgress, [0.55, 0.92], [28, 0]);
+  const creditOpacity = useTransform(smoothProgress, [0.55, 0.92], [0.15, 1]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -92,11 +109,18 @@ export const Footer: React.FC<FooterProps> = ({
       className="relative bg-[#090909] border-t border-white/10 pt-24 pb-12 px-4 sm:px-8 lg:px-12 overflow-hidden"
     >
       <div className="mx-auto max-w-[1480px]">
-        {/* Headline */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        {/* Scroll-Unfolding Headline */}
+        <motion.div
+          style={
+            prefersReduced
+              ? undefined
+              : { y: headlineY, scale: headlineScale, transformOrigin: 'left bottom' }
+          }
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+        >
           <div>
             <span className="font-mono-tech text-xs tracking-[0.22em] text-[#444BFF]">
-              06 · END CREDIT
+              06 · FINALE
             </span>
             <h2 className="mt-3 font-display font-var-condensed text-4xl sm:text-6xl lg:text-8xl uppercase leading-[0.88] tracking-[-0.03em] text-[#F1F0E9]">
               EVERYTHING STARTS
@@ -106,28 +130,46 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <p className="font-mono-tech text-xs tracking-[0.18em] text-[#888888] uppercase">
-            {STUDIO_COPY.tagline}
+            WE THINK OUTSIDE THE BOX. THEN BUILD THE BOX.
           </p>
-        </div>
+        </motion.div>
 
-        {/* SevenFrames Identity Animating into 7 Separate Geometric Frames */}
-        <div className="mt-14 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+        {/* Scroll-Converging 7 Separate Geometric Frames */}
+        <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
           {SEVEN_SHARDS.map((shard, index) => (
             <FooterFrameUnit
               key={shard.label}
               shard={shard}
               index={index}
-              progress={scrollYProgress}
+              progress={smoothProgress}
               prefersReduced={prefersReduced}
             />
           ))}
         </div>
 
+        {/* Scroll-Drawn Aperture Divider */}
+        <motion.div
+          aria-hidden="true"
+          style={
+            prefersReduced
+              ? undefined
+              : { scaleX: curtainLineScale, transformOrigin: 'left center' }
+          }
+          className="mt-16 h-[2px] w-full bg-gradient-to-r from-[#D5FF3F] via-[#444BFF] to-white/15"
+        />
+
         {/* Digital End Credit + Navigation */}
-        <div className="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <motion.div
+          style={
+            prefersReduced
+              ? undefined
+              : { y: creditY, opacity: creditOpacity }
+          }
+          className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end"
+        >
           <div className="lg:col-span-7">
             <p className="font-mono-tech text-xs tracking-[0.24em] text-[#888888]">
-              {STUDIO_COPY.brandFull}
+              {STUDIO_COPY.brandFull} · {STUDIO_COPY.tagline}
             </p>
             <p className="mt-2 font-display font-var-condensed text-5xl sm:text-7xl lg:text-8xl tracking-[-0.03em] text-[#F1F0E9] leading-[0.86]">
               CRAFTED BY <span className="text-[#D5FF3F]">MUKIL.</span>
@@ -187,12 +229,12 @@ export const Footer: React.FC<FooterProps> = ({
               {STUDIO_COPY.contactEmail}
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Bottom Copyright & Top Trigger */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="font-mono-tech text-[11px] tracking-[0.16em] text-[#888888]">
-            © 2026 SEVENFRAMES STUDIOS · OUT OF FRAME. INTO PLAY.
+            © 2026 SEVENFRAMES STUDIOS
           </p>
 
           <button

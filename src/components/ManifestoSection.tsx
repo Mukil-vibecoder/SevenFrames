@@ -40,21 +40,18 @@ export const ManifestoSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto max-w-[1480px]">
         {/* Header Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/15">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/15">
           <div>
             <span className="font-mono-tech text-xs tracking-[0.22em] text-[#D5FF3F]">
-              02 · THE SEVEN-FRAME MANIFESTO
+              02 · MANIFESTO
             </span>
             <h2 className="mt-3 font-display font-var-condensed text-4xl sm:text-6xl lg:text-7xl uppercase leading-[0.9] tracking-[-0.02em] text-[#F1F0E9]">
               SEVEN FRAMES.
-              <br />
-              INFINITE POSSIBILITIES.
             </h2>
           </div>
 
-          <p className="font-mono-tech text-xs sm:text-sm tracking-[0.14em] text-[#888888] max-w-md">
-            IDEAS DON&apos;T SIT STILL. HOVER OR SELECT ANY NUMERAL TO SHIFT THE
-            INSTALLATION.
+          <p className="font-mono-tech text-xs tracking-[0.16em] text-[#888888]">
+            SELECT A NUMERAL TO SHIFT THE FIELD.
           </p>
         </div>
 

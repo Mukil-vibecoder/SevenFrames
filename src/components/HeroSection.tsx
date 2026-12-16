@@ -59,7 +59,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           INDEPENDENT CREATIVE GAME STUDIO
         </div>
         <div className="font-mono-tech text-[11px] sm:text-xs tracking-[0.22em] text-[#D5FF3F] uppercase">
-          EST. 2026 · {STUDIO_COPY.tagline}
+          EST. 2026
         </div>
       </div>
 
@@ -192,13 +192,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Supporting wordplay + Exhibition actions */}
         <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
           <div className="md:col-span-6">
-            <p className="font-display font-var-expanded text-xl sm:text-2xl text-[#F1F0E9]">
+            <p className="font-display font-var-expanded text-xl sm:text-3xl text-[#F1F0E9]">
               Reality has limits.{' '}
               <span className="text-[#D5FF3F]">Creativity doesn&apos;t.</span>
-            </p>
-            <p className="mt-2 text-sm sm:text-base text-[#888888] max-w-md">
-              SevenFrames Studios builds interactive worlds where imagination,
-              spatial code, and play collide.
             </p>
           </div>
 
@@ -208,7 +204,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="inline-flex items-center gap-3 px-6 py-3.5 min-h-[44px] bg-[#D5FF3F] hover:bg-[#F1F0E9] text-[#090909] font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span data-magnetic="true" data-cursor="EXPLORE">
-                EXPLORE PRODUCTIONS
+                EXPLORE WORKS
               </span>
               <ArrowDown className="w-4 h-4" aria-hidden="true" />
             </MagneticButton>
@@ -231,7 +227,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Interactive Scroll Bar */}
       <div className="relative z-10 mx-auto w-full max-w-[1480px] flex items-center justify-between gap-4 pt-5 border-t border-white/10">
         <span className="font-mono-tech text-[11px] tracking-[0.18em] text-[#888888]">
-          MOVE POINTER TO DISTORT 3D FRAMES
+          SHIFT CURSOR · BEND 3D FRAMES
         </span>
 
         <button
@@ -239,7 +235,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           onClick={onExploreStudio}
           className="group flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.2em] text-[#F1F0E9] hover:text-[#D5FF3F] transition-colors cursor-pointer uppercase"
         >
-          <span>SCROLL INTO EXHIBITION</span>
+          <span>SCROLL</span>
           <span className="relative w-10 h-[2px] bg-white/20 overflow-hidden">
             <motion.span
               animate={{ x: ['-100%', '100%'] }}

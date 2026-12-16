@@ -82,25 +82,23 @@ export const ProductionsSection: React.FC = () => {
       className="relative bg-[#090909] border-t border-white/10 overflow-x-clip"
     >
       {/* Section Header */}
-      <div className="mx-auto max-w-[1480px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="mx-auto max-w-[1480px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <span className="font-mono-tech text-xs tracking-[0.22em] text-[#D5FF3F]">
-            03 · SELECTED PRODUCTIONS
+            03 · PRODUCTIONS
           </span>
           <h2 className="mt-3 font-display font-var-condensed text-4xl sm:text-6xl lg:text-7xl uppercase leading-[0.88] text-[#F1F0E9]">
-            WE MAKE THE
-            <br />
-            <span className="text-[#444BFF]">UNIMAGINED,</span> PLAYABLE.
+            THE <span className="text-[#444BFF]">UNIMAGINED,</span> PLAYABLE.
           </h2>
         </div>
 
-        <p className="font-mono-tech text-xs sm:text-sm tracking-[0.14em] text-[#888888] max-w-sm">
-          WORLDS WE&apos;VE IMAGINED. EXPERIENCES WE&apos;VE BUILT.
+        <p className="font-mono-tech text-xs tracking-[0.16em] text-[#888888]">
+          THREE WORLDS · ONE LIVE ARENA.
         </p>
       </div>
 
       {/* PRODUCTION 001: PEN FIGHT — Full-Bleed Immersive WebGL Stage */}
-      <article className="prod-001-stage relative w-full py-8 sm:py-14 px-4 sm:px-8 lg:px-12">
+      <article className="prod-001-stage relative w-full py-8 sm:py-12 px-4 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1480px] relative">
           {/* Oversized Overlapping Production Numeral */}
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-4">
@@ -182,10 +180,6 @@ export const ProductionsSection: React.FC = () => {
                   </span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </MagneticButton>
-
-                <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#888888]">
-                  MOVE CURSOR TO DISPLACE CLASSROOM SURFACE
-                </span>
               </div>
             </div>
           </div>
