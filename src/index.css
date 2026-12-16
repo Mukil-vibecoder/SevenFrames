@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #090909;
+  --color-lime-volt: #D5FF3F;
+  --color-offwhite: #F1F0E9;
+  --color-cobalt-volt: #444BFF;
+  --color-ash-grey: #888888;
+}
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #F1F0E9;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #090909;
+    color: #F1F0E9;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D5FF3F;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variable Font Kinetic Axes */
+.font-var-condensed {
+  font-variation-settings: "wdth" 75, "wght" 800;
+}
+
+.font-var-expanded {
+  font-variation-settings: "wdth" 100, "wght" 700;
+}
+
+.font-var-light {
+  font-variation-settings: "wdth" 88, "wght" 300;
+}
+
+/* Subtle procedural grain texture overlay (no external image requests) */
+.noise-layer {
+  background-image: radial-gradient(rgba(241, 240, 233, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(213, 255, 63, 0.03) 1px, transparent 0);
+  background-size: 19px 19px, 31px 31px;
+  background-position: 0 0, 9px 13px;
+}
+
+/* Controlled Chromatic Glitch Split */
+@keyframes chromaticJitter {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-3px, 1px, 0) skewX(-4deg);
+  }
+  50% {
+    transform: translate3d(3px, -1px, 0) skewX(3deg);
+  }
+  75% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.glitch-active {
+  animation: chromaticJitter 260ms steps(2, end);
+}
+
+@keyframes marqueeLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marqueeLoop 24s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeLoop 28s linear infinite reverse;
+}
+
+.animate-marquee-fast:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-fast,
+  .animate-marquee-reverse,
+  .glitch-active {
+    animation: none;
+  }
+}

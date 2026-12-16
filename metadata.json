@@ -1,0 +1,8 @@
+{
+  "name": "SevenFrames Studios",
+  "description": "Independent game development studio exploring the intersection of imagination, technology and play. Crafted by Mukil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
